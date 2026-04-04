@@ -1,8 +1,17 @@
 import axios from 'axios'
 import { useAuthStore } from '../store'
 
+const formatUrl = (url) => {
+  if (!url) return '/api'
+  // If absolute and ends in /api or /api/, keep it. Else append /api.
+  if (url.startsWith('http')) {
+     return url.replace(/\/+$/, '') + (url.includes('/api') ? '' : '/api')
+  }
+  return url
+}
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api'
+  baseURL: formatUrl(import.meta.env.VITE_API_URL)
 })
 
 // Configure token manually

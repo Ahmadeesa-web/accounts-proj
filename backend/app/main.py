@@ -83,6 +83,14 @@ def seed_admin():
         db.close()
 
 # ─── Health Check ─────────────────────────────────────────────────────────────
+@app.get("/")
+def root():
+    return {
+        "message": "ChemERP API is running!",
+        "docs": "/api/docs",
+        "health": "/api/health"
+    }
+
 @app.get("/api/health")
 def health():
     return {"status": "ok", "app": "ChemERP", "version": "1.0.0"}
