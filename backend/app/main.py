@@ -13,7 +13,13 @@ from .models import user, chemical, party, purchase, sale, finance  # noqa
 from .routers import auth, chemicals, parties, purchases, sales, finance as finance_router, backup, search, export, settings as settings_router
 from .config import settings
 from fastapi.responses import RedirectResponse
+from fastapi import FastAPI
 
+app = FastAPI()
+
+@app.get("/")
+def root():
+    return {"message": "Hello World"}
 @app.get("/")
 def root():
     return RedirectResponse(url="/api/docs")
