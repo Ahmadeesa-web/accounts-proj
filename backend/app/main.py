@@ -87,3 +87,14 @@ def seed_admin():
 def health():
     return {"status": "ok", "app": "ChemERP", "version": "1.0.0"}
 
+# ─── Custom 404 Handler ───────────────────────────────────────────────────────
+from fastapi import Request
+from fastapi.responses import JSONResponse
+
+@app.exception_handler(404)
+async def custom_404_handler(request: Request, __):
+    return JSONResponse(
+        status_code=404,
+        content={"detail": f"Route {request.url.path} not found on this API. Is it prefixed with /api?"},
+    )
+
