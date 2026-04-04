@@ -68,6 +68,7 @@ scheduler.start()
 # ─── Seed Admin User ──────────────────────────────────────────────────────────
 @app.on_event("startup")
 def seed_admin():
+    print("[Startup] ChemERP API is booting up...")
     from .database import SessionLocal
     from .models.user import User, UserRole
     from .utils.auth import get_password_hash
