@@ -2,7 +2,7 @@ import axios from 'axios'
 import { useAuthStore } from '../store'
 
 const api = axios.create({
-  baseURL: '/api'
+  baseURL: import.meta.env.VITE_API_URL || '/api'
 })
 
 // Configure token manually
@@ -40,6 +40,14 @@ api.interceptors.response.use(
          console.log('[API Redirect] Sending to /login')
          window.location.href = '/login'
       }
+    }
+
+    // Special handling for 404 Not Found to help debugging Render issues
+    if (error?.response?.status === 404) {
+      const msg = error?.response?.data?.detail || 'Resource not found (404). Check API URL and Render Rewrite rules.'
+      console.error('[API 404 Error]', msg)
+      // Custom property to pinpoint render issues
+      error.isRender404 = true 
     }
     
     return Promise.reject(error)
